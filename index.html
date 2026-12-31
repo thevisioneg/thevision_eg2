@@ -491,7 +491,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .tv-word b{font-weight:400;font-size:.6em;letter-spacing:.55em;color:#93B4F8}
 @keyframes tv-in{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
 .chrome-top{position:sticky;z-index:1}
-.chrome-top>.wrap{transform-origin:50% 100%;will-change:opacity,transform}
+.chrome-top>.wrap{transform-origin:50% 100%;}
 .lower-content{position:relative;z-index:2;border-radius:36px 36px 0 0;border-top:1px solid rgba(37,99,235,.7);box-shadow:0 -24px 70px rgba(37,99,235,.28);background:linear-gradient(180deg,rgba(14,22,44,.96),rgba(8,11,18,.93) 420px)!important;padding-top:28px}
 .lower-content::before{display:none}
 #packages{box-sizing:border-box;max-width:760px;margin-left:auto!important;margin-right:auto!important;padding:22px!important;border:1px solid rgba(37,99,235,.6);border-radius:24px;background:rgba(8,11,18,.75)!important}
@@ -499,6 +499,16 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #packages .offer-panel::before,#packages .offer-panel::after{display:none}
 #packages .offer-panel .btn{background:#2563EB!important}
 #packages .card:last-child{border-bottom:0!important}
+</style>
+<style id="vision-v4">
+.wrap.lower-content{width:auto!important;max-width:none!important;margin:0!important;padding-left:max(18px,calc(50% - 560px))!important;padding-right:max(18px,calc(50% - 560px))!important}
+body{overflow-x:hidden}
+#packages{border:0!important;background:none!important;padding-left:0!important;padding-right:0!important}
+body .card,body .policy-card,body .work-card,body .offer-panel,body form.contact,body .steps li{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}
+body .card::before,body .card::after,body .policy-card::before,body .policy-card::after,body .work-card::before,body .work-card::after,body .offer-panel::before,body .offer-panel::after{display:none!important}
+body .work-card img,body .work-card video{border-radius:12px}
+body .work-card .work-info{padding-left:0;padding-right:0}
+#order .offer-panel{margin:0 0 32px!important;padding:20px 0!important;border-bottom:2px solid #2563EB!important}
 </style>
 </head>
 <body>
@@ -688,22 +698,14 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
       </div>
     </article>
     <!-- Replace ADD_VIDEO_POSTER_IMAGE_URL_HERE, ADD_MP4_VIDEO_LINK_HERE, and ADD_INSTAGRAM_REEL_LINK_HERE with a video sample's URLs. -->
-    <article class="work-card video-placeholder" data-category="video">
-      <video class="video-preview" controls preload="none" playsinline
-        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Crect width='360' height='640' fill='%231A0505'/%3E%3Ctext x='180' y='310' fill='%23FEFEFE' font-family='sans-serif' font-size='18' text-anchor='middle'%3EAdd%20video%20poster%3C/text%3E%3C/svg%3E">
-        <source data-src="ADD_MP4_VIDEO_LINK_HERE" type="video/mp4">
-      </video>
-      <div class="work-info">
-        <span class="work-tag">Short AI Video</span>
-        <h3>Reels Video Sample</h3>
-        <p>Vertical 9:16 video preview. Replace the video and poster URLs to publish a sample.</p>
-        <a class="work-link" href="ADD_INSTAGRAM_REEL_LINK_HERE" target="_blank" rel="noopener noreferrer">Watch on Instagram →</a>
-      </div>
-    </article>
+    <article class="work-card" data-category="video">
+<video class="video-preview" src="vision_studios_web.mp4" poster="vision_studios_poster.jpg" controls playsinline preload="metadata" style="width:100%;height:auto;aspect-ratio:auto"></video>
+<div class="work-info"><span class="work-tag">Short AI Video</span><h3>The Vision Studios</h3></div>
+</article>
 <article class="work-card" data-category="website">
   <picture>
-    <source media="(max-width: 860px)" srcset="north-store-mobile.jpg" type="image/jpeg">
-    <img src="image_3a6ba15e (1).jpg" alt="The North Clothing Store" loading="lazy" decoding="async">
+    <source media="(max-width: 860px)" srcset="north-white-mobile.jpg" type="image/jpeg">
+    <img src="north-white.jpg" alt="The North Clothing Store" loading="lazy" decoding="async">
   </picture>
   <div class="work-info">
     <span class="work-tag">Website</span>
@@ -791,13 +793,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 
 <section id="packages">
-  <div class="offer-panel" style="color:#FEFEFE;padding:14px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-    <div>
-      <strong style="font-size:1.1rem;display:block">Start with our Free 2-Day Trial</strong>
-      <span style="font-size:14px;opacity:.95">Option A: 0 EGP upfront. Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files. Option B: Direct project order—20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.</span>
-    </div>
-    <a class="btn" style="background:#080B12;color:#FEFEFE;padding:9px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center" href="https://wa.me/201501113511" target="_blank" rel="noopener noreferrer">Start Your Free Trial</a>
-  </div>
+  
 
   <h2 style="margin-bottom:10px">Packages &amp; Launch Bundle</h2>
   <p style="color:var(--muted);margin:0 0 28px;max-width:580px">Choose a single service or save 25% with our full bundle.</p>
@@ -829,6 +825,13 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 
 <section id="order">
+<div class="offer-panel" style="color:#FEFEFE;padding:14px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <strong style="font-size:1.1rem;display:block">Start with our Free 2-Day Trial</strong>
+      <span style="font-size:14px;opacity:.95">Option A: 0 EGP upfront. Test a preview link, preliminary logo concepts, or short video sample for 2 days. Only pay if you approve and want the full final files. Option B: Direct project order—20% deposit to lock full production and commercial delivery; the remaining 80% is due after final approval.</span>
+    </div>
+    <a class="btn" style="background:#080B12;color:#FEFEFE;padding:9px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center" href="https://wa.me/201501113511" target="_blank" rel="noopener noreferrer">Start Your Free Trial</a>
+  </div>
 <h2>Send your request</h2>
 <p style="color:var(--muted);margin:-16px 0 24px">Leave your details below and we will message you back on WhatsApp within 24 hours.</p>
 <form class="contact" id="reqForm">
@@ -1088,11 +1091,12 @@ document.getElementById("langBtn").onclick = function(){
 </script>
 
 <script>(function(){
+['drawerBg','drawer'].forEach(function(id){var e=document.getElementById(id);if(e)document.body.appendChild(e)});
 var i=document.getElementById('tvIntro'),m=document.querySelector('.brand-mark'),r=document.documentElement;
 if(i&&m){r.classList.add('intro-on');var w=i.firstChild,done=function(){r.classList.remove('intro-on');i.remove()};
 setTimeout(function(){var a=w.getBoundingClientRect(),b=m.getBoundingClientRect();i.classList.add('fly');w.style.animation='none';w.getBoundingClientRect();
 w.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+b.width/a.width+')';setTimeout(done,1050)},1500)}
-var t=document.querySelector('.chrome-top'),h=t&&t.querySelector('.wrap');
+var t=document.querySelector('.chrome-top'),h=t&&t.querySelector('.hero');
 if(!h)return;
 function size(){t.style.top=Math.min(0,innerHeight-t.offsetHeight)+'px';move()}
 function move(){var p=Math.min(1,Math.max(0,(scrollY+Math.min(0,innerHeight-t.offsetHeight))/innerHeight));h.style.opacity=1-p*.8;h.style.transform='scale('+(1-p*.08)+')'}
