@@ -461,9 +461,6 @@ section::after,.lower-content section::after{opacity:.3}
 @keyframes chrome-float{from{transform:translate3d(-8px,-8px,0) scale(1.02)}to{transform:translate3d(8px,10px,0) scale(1.05)}}
 @keyframes neon-run{to{stroke-dashoffset:-1440}}
 /* pricing as a clean price list, not cards */
-#packages .card{display:block!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;padding:26px 0!important;min-height:0!important;width:100%;max-width:720px;margin:0 auto!important}
-#packages .card::before,#packages .card::after{display:none!important}
-#packages :has(>.card){display:block!important}
 /* minimal accents */
 .wrap>header .talk-link,.menu-btn{background:transparent;border:1px solid rgba(37,99,235,.6)}
 @media(prefers-reduced-motion:reduce){.neon,.liquid-ribbon-art{animation:none!important}.n-run{display:none}}
@@ -490,26 +487,38 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .tv-word{display:flex;flex-direction:column;line-height:1.1;color:#fff;font-weight:800;font-size:min(11vw,84px);white-space:nowrap;transform-origin:0 0;transition:transform 1s cubic-bezier(.76,0,.24,1);animation:tv-in .9s ease both}
 .tv-word b{font-weight:400;font-size:.6em;letter-spacing:.55em;color:#93B4F8}
 @keyframes tv-in{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
-.chrome-top{position:sticky;z-index:1}
 .chrome-top>.wrap{transform-origin:50% 100%;}
 .lower-content{position:relative;z-index:2;border-radius:36px 36px 0 0;border-top:1px solid rgba(37,99,235,.7);box-shadow:0 -24px 70px rgba(37,99,235,.28);background:linear-gradient(180deg,rgba(14,22,44,.96),rgba(8,11,18,.93) 420px)!important;padding-top:28px}
 .lower-content::before{display:none}
-#packages{box-sizing:border-box;max-width:760px;margin-left:auto!important;margin-right:auto!important;padding:22px!important;border:1px solid rgba(37,99,235,.6);border-radius:24px;background:rgba(8,11,18,.75)!important}
-#packages .offer-panel{margin:0!important;padding:0 0 24px!important;border:0!important;border-bottom:2px solid #2563EB!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-#packages .offer-panel::before,#packages .offer-panel::after{display:none}
-#packages .offer-panel .btn{background:#2563EB!important}
-#packages .card:last-child{border-bottom:0!important}
 </style>
-<style id="vision-v4">
-.wrap.lower-content{width:auto!important;max-width:none!important;margin:0!important;padding-left:max(18px,calc(50% - 560px))!important;padding-right:max(18px,calc(50% - 560px))!important}
+<style id="vision-v5">
+.wrap.lower-content{width:auto!important;max-width:none!important;margin:0!important;padding-left:max(18px,calc(50% - 560px))!important;padding-right:max(18px,calc(50% - 560px))!important;background:rgba(8,11,18,.55)!important;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px rgba(255,255,255,.18)}
 body{overflow-x:hidden}
-#packages{border:0!important;background:none!important;padding-left:0!important;padding-right:0!important}
-body .card,body .policy-card,body .work-card,body .offer-panel,body form.contact,body .steps li{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}
-body .card::before,body .card::after,body .policy-card::before,body .policy-card::after,body .work-card::before,body .work-card::after,body .offer-panel::before,body .offer-panel::after{display:none!important}
-body .work-card img,body .work-card video{border-radius:12px}
-body .work-card .work-info{padding-left:0;padding-right:0}
-#order .offer-panel{margin:0 0 32px!important;padding:20px 0!important;border-bottom:2px solid #2563EB!important}
+body .card,body .policy-card,body .work-card,body .offer-panel,body form.contact,body .steps li{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(37,99,235,.14))!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:22px!important;box-shadow:inset 0 1px rgba(255,255,255,.28),0 16px 40px rgba(0,0,0,.35)!important;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+body .card,body .policy-card,body .offer-panel,body form.contact,body .steps li{padding:22px!important}
+body .work-card{overflow:hidden;padding:0!important}
+body .work-card .work-info{padding:16px 18px 20px}
+body .offer-panel{margin:0 0 24px!important}
+.wrap>header .talk-link,.menu-btn,#langBtn,.filter-btn:not(.active),.hero-tagline+.hero-send{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero-send{margin-top:18px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(37,99,235,.75))!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:99px!important;color:#fff!important;padding:13px 34px;box-shadow:inset 0 1px rgba(255,255,255,.4),0 10px 30px rgba(37,99,235,.4)}
+#order,#packages{scroll-margin-top:20px}
+.wrap>header{display:flex;align-items:center;gap:10px}
+.wrap>header .nav-right{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+[dir="rtl"] .wrap>header,[dir="rtl"] .hero,[dir="rtl"] .wrap.lower-content{width:auto;margin-left:0!important;margin-right:0!important}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] form.contact input,[dir="rtl"] form.contact textarea,[dir="rtl"] form.contact select{direction:rtl;text-align:right}
+[dir="rtl"] #p{direction:ltr}
+form.contact input,form.contact select,form.contact textarea{width:100%;box-sizing:border-box}
+@media(max-width:420px){.wrap>header .talk-link{padding:8px 10px;font-size:12px}.brand-mark{font-size:13px}.wrap>header .talk-dot{display:none}}
 </style>
+<style id="vision-v6">
+[dir="rtl"] .hero h1 .b2{letter-spacing:.62em!important}
+[dir="rtl"] .brand-mark b{letter-spacing:.55em!important}
+[dir="rtl"] .hero-tagline span{margin-inline-start:.25em}
+#order{max-width:760px;margin-left:auto!important;margin-right:auto!important}
+</style>
+<style id="vision-v7">body form.contact{margin:0 auto!important;width:100%;box-sizing:border-box;max-width:720px}
+@media(min-width:861px){.hero-visual{height:clamp(160px,26svh,420px)!important}}</style>
 </head>
 <body>
 <video class="brand-bg" autoplay muted loop playsinline preload="auto" poster="bg-hd.jpg" aria-hidden="true"><source src="bg-hd.mp4" type="video/mp4"></video>
@@ -603,6 +612,7 @@ body .work-card .work-info{padding-left:0;padding-right:0}
   </div>
 </div>
 <p class="hero-tagline">Ideas. Design. <span>Impact.</span></p>
+<a class="btn hero-send" href="#order">Send request</a>
 
 </div>
 </div>
@@ -839,10 +849,10 @@ body .work-card .work-info{padding-left:0;padding-right:0}
   <label>Your WhatsApp number<input id="p" required placeholder="e.g. 01012345678"></label>
   <label>What do you need?
     <select id="s">
-      <option>A logo</option>
-      <option>A short AI video</option>
-      <option>A website</option>
-      <option>More than one</option>
+      <option value="A logo">A logo</option>
+      <option value="A short AI video">A short AI video</option>
+      <option value="A website">A website</option>
+      <option value="More than one">More than one</option>
     </select>
   </label>
   <label>Project details<textarea id="m" rows="4" required placeholder="Brand name, style, or deadline..."></textarea></label>
@@ -1015,25 +1025,24 @@ var arMap = {
   "Submit Your Request Now": "ابعت طلبك الآن",
   "Contact us": "تواصل معنا مباشرة"
 };
-var origTexts = [];
+Object.assign(arMap,{"e.g. 01012345678":"مثال: 01012345678","Send request": "ابعت طلبك", "A simple, memorable logo with colors and fonts, delivered in the files you need for social media, print and your website.": "لوجو بسيط ومميز بألوانه وخطوطه، وبتستلم كل الملفات اللي محتاجها للسوشيال ميديا والطباعة والموقع.", "Ads, intros and product clips of 10 to 30 seconds, made with AI tools and edited to match your brand.": "إعلانات ومقدمات وفيديوهات منتجات من 10 إلى 30 ثانية، معمولة بالذكاء الاصطناعي ومتمنتجة على هوية البراند.", "A clear, fast website that works on phones, with your products or services, contact details and a WhatsApp button.": "موقع واضح وسريع على الموبايل، فيه منتجاتك أو خدماتك وبيانات التواصل وزرار واتساب.", "Website": "موقع", "The Vision 3D Website": "موقع The Vision 3D", "Visit Website": "زيارة الموقع", "Visit site": "زيارة الموقع", "E-commerce store for wallets and card holders.": "متجر إلكتروني للمحافظ وحوافظ الكروت.", "Logo Design": "تصميم لوجو", "Coffee Identity": "هوية كافيه", "Logo identity concept for a modern coffee brand.": "فكرة لوجو وهوية لبراند قهوة عصري.", "Bilingual (AR/EN) clothing store with product sizes, size chart, checkout form, and live Google Sheets orders.": "متجر ملابس بالعربي والإنجليزي فيه المقاسات وجدول المقاسات ونموذج الطلب، والطلبات بتوصل على جوجل شيت.", "SINGLE SERVICE": "خدمة واحدة", "2 custom logo concepts": "فكرتين لوجو مخصصين", "Brand colors & fonts": "ألوان وخطوط البراند", "High-res PNG, SVG & social kit": "ملفات PNG وSVG عالية الدقة وملفات السوشيال", "Delivery in 3 days max": "التسليم خلال 3 أيام بالكتير", "BEST VALUE · SAVE 25%": "أفضل قيمة · وفّر 25%", "Full Logo & Visual Identity": "لوجو وهوية بصرية كاملة", "15–30s Short AI Commercial Video": "فيديو إعلاني بالذكاء الاصطناعي من 15 لـ30 ثانية", "Fast Mobile-Ready Website": "موقع سريع ومناسب للموبايل", "Cinematic 15–30s AI Reel/Ad": "ريل أو إعلان سينمائي من 15 لـ30 ثانية", "Or custom landing page website": "أو صفحة هبوط مخصصة", "Revisions until you're happy": "تعديلات لحد ما تكون راضي", "Delivery in 3–5 days max": "التسليم خلال 3 إلى 5 أيام بالكتير", "Your name": "اسمك", "Your WhatsApp number": "رقم الواتساب", "What do you need?": "محتاج إيه؟", "A logo": "لوجو", "A short AI video": "فيديو قصير بالذكاء الاصطناعي", "A website": "موقع", "More than one": "أكتر من حاجة", "Prefer a quick chat? Reach out directly on WhatsApp or Instagram.": "تحب تتكلم على طول؟ ابعتلنا على واتساب أو إنستجرام.", "WhatsApp: 01501113511": "واتساب: 01501113511", "Instagram: @thevision_eg": "إنستجرام: @thevision_eg", "The Vision · Cairo, Egypt": "The Vision · القاهرة، مصر", "✕ Close": "✕ إغلاق", "e.g. Ahmed": "مثال: أحمد", "Brand name, style, or deadline...": "اسم البراند أو الستايل أو ميعاد التسليم..."});
+function norm(t){return t.replace(/\s+/g," ").trim()}
 document.getElementById("langBtn").onclick = function(){
   isAr = !isAr;
-  document.documentElement.dir = isAr ? "rtl" : "ltr";
-  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-  var node, idx = 0;
-  while(node = walk.nextNode()){
-    var t = node.nodeValue.trim();
-    if(!t) continue;
-    if(isAr){
-      origTexts[idx] = node.nodeValue;
-      if(arMap[t]) node.nodeValue = node.nodeValue.replace(t, arMap[t]);
-    } else if(origTexts[idx] !== undefined){
-      node.nodeValue = origTexts[idx];
-    }
-    idx++;
+  var root=document.documentElement; root.dir=isAr?"rtl":"ltr"; root.lang=isAr?"ar":"en";
+  var walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), node;
+  while(node=walk.nextNode()){
+    if(/^(SCRIPT|STYLE)$/.test(node.parentNode.nodeName)||node.parentNode.closest(".brand-mark,h1,.ticker-wrap"))continue;
+    if(isAr){var k=norm(node.nodeValue); if(arMap[k]){node._en=node.nodeValue;node.nodeValue=arMap[k]}}
+    else if(node._en!==undefined){node.nodeValue=node._en;delete node._en}
   }
+  document.querySelectorAll("[placeholder]").forEach(function(el){
+    if(!el.dataset.en)el.dataset.en=el.placeholder;
+    el.placeholder=isAr?(arMap[el.dataset.en]||el.dataset.en):el.dataset.en;
+  });
   setSubmitButtonMode(submitButtonMode);
-  this.textContent = isAr ? "EN" : "عربي";
+  this.textContent=isAr?"EN":"عربي";
+  dispatchEvent(new Event("resize"));
 };
 
 </script>
@@ -1098,8 +1107,8 @@ setTimeout(function(){var a=w.getBoundingClientRect(),b=m.getBoundingClientRect(
 w.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+b.width/a.width+')';setTimeout(done,1050)},1500)}
 var t=document.querySelector('.chrome-top'),h=t&&t.querySelector('.hero');
 if(!h)return;
-function size(){t.style.top=Math.min(0,innerHeight-t.offsetHeight)+'px';move()}
-function move(){var p=Math.min(1,Math.max(0,(scrollY+Math.min(0,innerHeight-t.offsetHeight))/innerHeight));h.style.opacity=1-p*.8;h.style.transform='scale('+(1-p*.08)+')'}
+function size(){move()}
+function move(){var p=Math.min(1,Math.max(0,scrollY/(innerHeight*.9)));h.style.opacity=1-p*.7}
 addEventListener('resize',size);addEventListener('load',size);addEventListener('scroll',move,{passive:true});size()})()</script>
 </body>
 </html>
