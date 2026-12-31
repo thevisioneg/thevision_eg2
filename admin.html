@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vision — Owner Dashboard</title>
+<style>
+  body { margin:0; background:#080B12; color:#f5f5f7; font-family:system-ui,-apple-system,sans-serif; padding:24px; }
+  h1, h2 { margin:0 0 12px; }
+  .box { max-width:960px; margin:0 auto; }
+  .login { max-width:380px; margin:80px auto; background:#141416; padding:28px; border-radius:20px; border:1px solid #2a2a2e; }
+  input { width:100%; box-sizing:border-box; padding:12px; border-radius:10px; border:1px solid #333; background:#080B12; color:#fff; margin:10px 0 16px; font:inherit; }
+  .btn { background:#fff; color:#000; border:0; padding:10px 20px; border-radius:99px; font-weight:700; cursor:pointer; font:inherit; text-decoration:none; display:inline-block; }
+  .wa { background:#25D366; color:#fff; font-size:13px; padding:7px 14px; }
+  .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+  .grid { display:grid; gap:14px; }
+  .req { background:#141416; border:1px solid #26262a; border-radius:16px; padding:18px; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .badge { background:#2563EB; color:#fff; font-size:12px; font-weight:700; padding:3px 10px; border-radius:99px; }
+  .meta { color:#9a9aa2; font-size:13px; margin-top:4px; }
+  select { background:#080B12; color:#fff; border:1px solid #2563EB; border-radius:10px; padding:8px; margin:8px 0 0 0; margin-inline-end:8px; font:inherit; }
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <h2>Owner Access</h2>
+  <p style="color:#9a9aa2;font-size:14px;margin:0">Enter your password to view client requests.</p>
+  <input type="password" id="passInput" placeholder="Password">
+  <button class="btn" id="loginBtn" type="button" style="width:100%">Unlock Dashboard</button>
+  <p id="err" style="color:#93B4F8;font-size:14px;margin:10px 0 0"></p>
+</div>
+
+<div id="dashView" class="box" style="display:none">
+  <div class="header">
+    <div>
+      <h1>Client Requests</h1>
+      <p style="color:#9a9aa2;margin:0">The Vision · Incoming Leads</p>
+    </div>
+    <button class="btn" id="refreshBtn" type="button">↻ Refresh</button>
+  </div>
+  <div id="list" class="grid"><p>Loading requests...</p></div>
+</div>
+
+<script>
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbzAwiWDoYPOZaFFRGRTA8_pAoMuo0n9ACCzJVc9034xjj8zD4Lt0ANP2dM7WsET-5il/exec";
+var KEY="";
+var OPT={Status:["جديد","تم التواصل","مقبول","مرفوض"],Project:["لسه ما بدأش","شغالين عليه","مراجعة","اتسلّم"]};
+function $(i){return document.getElementById(i)}
+function api(d){d.key=KEY;return fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.error)throw j.error;return j})}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function sel(item,f){var o=OPT[f].slice();if(item[f]&&o.indexOf(item[f])<0)o.push(item[f]);return "<label>"+(f=="Status"?"الطلب":"البروجكت")+" <select data-row='"+item.row+"' data-f='"+f+"'>"+o.map(function(v){return "<option"+(v==item[f]?" selected":"")+">"+esc(v)+"</option>"}).join("")+"</select></label>"}
+function load(){
+  $("list").innerHTML="<p>Loading requests...</p>";
+  return api({action:"list"}).then(function(j){
+    $("loginView").style.display="none";$("dashView").style.display="block";
+    $("list").innerHTML=j.rows.reverse().map(function(i){
+      var p=String(i.Phone).replace(/\D/g,"").replace(/^0/,"20");
+      return "<div class='req'><div><span class='badge'>"+esc(i.Service)+"</span><h3>"+esc(i.Name)+" · "+esc(i.Phone)+"</h3><p>"+esc(i.Details)+"</p><div class='meta'>"+esc(i.Date)+"</div>"+sel(i,"Status")+sel(i,"Project")+"</div><a class='btn wa' target='_blank' rel='noopener' href='https://wa.me/"+p+"'>Chat on WhatsApp</a></div>"
+    }).join("")||"<p>No requests yet.</p>";
+  });
+}
+function fail(e){$("err").textContent=e=="password"?"Wrong password!":"مش قادر أوصل للشيت، راجع خطوة الـ Deploy";if($("dashView").style.display!="none")alert($("err").textContent)}
+$("loginBtn").onclick=function(){KEY=$("passInput").value.trim();$("err").textContent="";load().catch(fail)};
+$("refreshBtn").onclick=function(){load().catch(fail)};
+$("list").onchange=function(e){var t=e.target;t.disabled=true;api({action:"update",row:+t.dataset.row,field:t.dataset.f,value:t.value}).catch(fail).then(function(){t.disabled=false})};
+</script>
+</body>
+</html>
